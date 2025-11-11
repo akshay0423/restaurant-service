@@ -44,6 +44,11 @@ public class RestaurantService {
     }
 
     public Restaurant createRestaurant(Restaurant restaurant) {
+        if (restaurant.getMenuItems() != null && !restaurant.getMenuItems().isEmpty()) {
+            for (MenuItem item : restaurant.getMenuItems()) {
+                item.setRestaurant(restaurant);
+            }
+        }
         return restaurantRepository.save(restaurant);
     }
 
